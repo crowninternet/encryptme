@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Military-Grade Encryption Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-shield-alt header-icon"></i>
+                <h1>Military-Grade Encryption</h1>
+                <p class="subtitle">AES-256-GCM with PBKDF2 key derivation</p>
+                <button id="theme-toggle" class="theme-toggle-btn">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                    <span id="theme-text">Dark Mode</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Mode Toggle -->
+            <div class="mode-toggle-container">
+                <div class="mode-toggle">
+                    <button id="encrypt-mode-btn" class="mode-btn active">
+                        <i class="fas fa-lock"></i>
+                        Text Encrypt
+                    </button>
+                    <button id="decrypt-mode-btn" class="mode-btn">
+                        <i class="fas fa-unlock"></i>
+                        Text Decrypt
+                    </button>
+                    <button id="file-encrypt-mode-btn" class="mode-btn">
+                        <i class="fas fa-lock"></i>
+                        File Encrypt
+                    </button>
+                    <button id="file-decrypt-mode-btn" class="mode-btn">
+                        <i class="fas fa-unlock"></i>
+                        File Decrypt
+                    </button>
+                </div>
+            </div>
+
+            <div class="tool-container">
+                <!-- Encryption Section -->
+                <section id="encryption-section" class="main-section active">
+                    <div class="section-header">
+                        <i class="fas fa-lock section-icon"></i>
+                        <h2>Encrypt Text</h2>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="encrypt-text">Enter text to encrypt:</label>
+                        <textarea 
+                            id="encrypt-text" 
+                            placeholder="Type your sensitive text here..."
+                            rows="4"
+                        ></textarea>
+                    </div>
+                    
+                    <!-- Password Generator Section -->
+                    <div class="password-generator-section">
+                        <div class="generator-header">
+                            <i class="fas fa-key"></i>
+                            <h3>Password Generator</h3>
+                            <button id="generate-password-btn" class="generator-btn">
+                                <i class="fas fa-sync-alt"></i>
+                                Generate
+                            </button>
+                        </div>
+                        
+                        <div class="generator-controls">
+                            <div class="control-group">
+                                <label for="password-length">Length:</label>
+                                <input type="range" id="password-length" min="8" max="64" value="16">
+                                <span id="length-value">16</span>
+                            </div>
+                            
+                            <div class="character-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="include-uppercase" checked>
+                                    <span class="checkmark"></span>
+                                    Uppercase (A-Z)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="include-lowercase" checked>
+                                    <span class="checkmark"></span>
+                                    Lowercase (a-z)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="include-numbers" checked>
+                                    <span class="checkmark"></span>
+                                    Numbers (0-9)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="include-symbols" checked>
+                                    <span class="checkmark"></span>
+                                    Symbols (!@#$%^&*)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="generated-password-container">
+                            <div class="password-display">
+                                <input 
+                                    type="text" 
+                                    id="generated-password" 
+                                    readonly
+                                    placeholder="Generated password will appear here..."
+                                >
+                                <button id="copy-generated-password" class="copy-btn" title="Copy to clipboard">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <button id="use-generated-password" class="use-password-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                Use This Password
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="encrypt-password">Enter password:</label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="encrypt-password" 
+                                placeholder="Enter a strong password"
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('encrypt-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength-container">
+                            <div class="password-strength-meter">
+                                <div class="strength-bar" id="password-strength-bar"></div>
+                            </div>
+                            <div class="password-strength-text" id="password-strength-text">Enter a password</div>
+                        </div>
+                    </div>
+                    
+                    <button id="encrypt-btn" class="action-btn encrypt-btn">
+                        <i class="fas fa-lock"></i>
+                        Encrypt Text
+                    </button>
+                    
+                    <div id="encrypted-result" class="result-container" style="display: none;">
+                        <div class="result-header">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <span>Text encrypted successfully</span>
+                        </div>
+                        <div class="encrypted-text-container">
+                            <textarea 
+                                id="encrypted-text" 
+                                readonly
+                                placeholder="Encrypted text will appear here..."
+                                rows="6"
+                            ></textarea>
+                            <button id="copy-encrypted" class="copy-btn-full-width">
+                                <i class="fas fa-copy"></i>
+                                Copy Encrypted Text
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Decryption Section -->
+                <section id="decryption-section" class="main-section">
+                    <div class="section-header">
+                        <i class="fas fa-unlock section-icon"></i>
+                        <h2>Decrypt Text</h2>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="decrypt-text">Enter encrypted text:</label>
+                        <textarea 
+                            id="decrypt-text" 
+                            placeholder="Paste your encrypted text here..."
+                            rows="4"
+                        ></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="decrypt-password">Enter password:</label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="decrypt-password" 
+                                placeholder="Enter the same password used for encryption"
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('decrypt-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button id="decrypt-btn" class="action-btn decrypt-btn">
+                        <i class="fas fa-unlock"></i>
+                        Decrypt Text
+                    </button>
+                    
+                    <div id="decrypted-result" class="result-container" style="display: none;">
+                        <div class="result-header">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <span>Text decrypted successfully</span>
+                        </div>
+                        <div class="decrypted-text-container">
+                            <textarea 
+                                id="decrypted-text" 
+                                readonly
+                                placeholder="Decrypted text will appear here..."
+                                rows="6"
+                            ></textarea>
+                            <button id="copy-decrypted" class="copy-btn-full-width">
+                                <i class="fas fa-copy"></i>
+                                Copy Decrypted Text
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- File Encryption Section -->
+                <section id="file-encrypt-section" class="main-section">
+                    <div class="section-header">
+                        <i class="fas fa-lock section-icon"></i>
+                        <h2>File Encryption</h2>
+                    </div>
+                    
+                    <div class="file-input-container">
+                        <div class="file-drop-zone" id="file-drop-zone">
+                            <div class="drop-zone-content">
+                                <i class="fas fa-cloud-upload-alt drop-icon"></i>
+                                <h3>Drop files here or click to browse</h3>
+                                <p>Supports any file type: images, documents, videos, etc.</p>
+                                <input type="file" id="file-input" multiple style="display: none;">
+                                <button id="browse-files-btn" class="browse-btn">
+                                    <i class="fas fa-folder-open"></i>
+                                    Browse Files
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="selected-files" class="selected-files-container" style="display: none;">
+                            <h4>Selected Files:</h4>
+                            <div id="file-list" class="file-list"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- File Password Generator Section -->
+                    <div class="password-generator-section">
+                        <div class="generator-header">
+                            <i class="fas fa-key"></i>
+                            <h3>Password Generator</h3>
+                            <button type="button" id="generate-file-password-btn" class="generator-btn">
+                                <i class="fas fa-sync-alt"></i>
+                                Generate
+                            </button>
+                        </div>
+                        
+                        <div class="generator-controls">
+                            <div class="control-group">
+                                <label for="file-password-length">Length:</label>
+                                <input type="range" id="file-password-length" min="8" max="64" value="16">
+                                <span id="file-length-value">16</span>
+                            </div>
+                            
+                            <div class="character-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="file-include-uppercase" checked>
+                                    <span class="checkmark"></span>
+                                    Uppercase (A-Z)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="file-include-lowercase" checked>
+                                    <span class="checkmark"></span>
+                                    Lowercase (a-z)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="file-include-numbers" checked>
+                                    <span class="checkmark"></span>
+                                    Numbers (0-9)
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="file-include-symbols" checked>
+                                    <span class="checkmark"></span>
+                                    Symbols (!@#$%^&*)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="generated-password-container">
+                            <div class="password-display">
+                                <input 
+                                    type="text" 
+                                    id="generated-file-password" 
+                                    readonly
+                                    placeholder="Generated password will appear here..."
+                                >
+                                <button type="button" id="copy-generated-file-password" class="copy-btn" title="Copy to clipboard">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <button type="button" id="use-generated-file-password" class="use-password-btn">
+                                <i class="fas fa-arrow-right"></i>
+                                Use This Password
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="file-password">Enter password:</label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="file-password" 
+                                placeholder="Enter a strong password"
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('file-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength-container">
+                            <div class="password-strength-meter">
+                                <div class="strength-bar" id="file-password-strength-bar"></div>
+                            </div>
+                            <div class="password-strength-text" id="file-password-strength-text">Enter a password</div>
+                        </div>
+                    </div>
+                    
+                    <div class="file-actions">
+                        <button id="encrypt-files-btn" class="action-btn encrypt-btn" disabled>
+                            <i class="fas fa-lock"></i>
+                            Encrypt Files
+                        </button>
+                    </div>
+                    
+                    <div id="file-results" class="file-results-container" style="display: none;">
+                        <div class="result-header">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <span>Files processed successfully</span>
+                        </div>
+                        <div id="download-links" class="download-links"></div>
+                    </div>
+                </section>
+
+                <!-- File Decryption Section -->
+                <section id="file-decrypt-section" class="main-section">
+                    <div class="section-header">
+                        <i class="fas fa-unlock section-icon"></i>
+                        <h2>File Decryption</h2>
+                    </div>
+                    
+                    <div class="file-input-container">
+                        <div class="file-drop-zone" id="encrypted-file-drop-zone">
+                            <div class="drop-zone-content">
+                                <i class="fas fa-file-upload drop-icon"></i>
+                                <h3>Drop encrypted files here or click to browse</h3>
+                                <p>Upload files that were previously encrypted with this tool</p>
+                                <input type="file" id="encrypted-file-input" multiple accept=".encrypted" style="display: none;">
+                                <button id="browse-encrypted-files-btn" class="browse-btn">
+                                    <i class="fas fa-folder-open"></i>
+                                    Browse .encrypted Files
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="selected-encrypted-files" class="selected-files-container" style="display: none;">
+                            <h4>Selected Encrypted Files:</h4>
+                            <div id="encrypted-file-list" class="file-list"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="encrypted-file-password">Enter decryption password:</label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="encrypted-file-password" 
+                                placeholder="Enter the password used for encryption"
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('encrypted-file-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="file-actions">
+                        <button id="decrypt-encrypted-files-btn" class="action-btn decrypt-btn" disabled>
+                            <i class="fas fa-unlock"></i>
+                            Decrypt Files
+                        </button>
+                    </div>
+                    
+                    <div id="file-decrypt-results" class="file-results-container" style="display: none;">
+                        <div class="result-header">
+                            <i class="fas fa-check-circle success-icon"></i>
+                            <span>Files decrypted successfully</span>
+                        </div>
+                        <div id="file-decrypt-download-links" class="download-links"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Military-Grade Encryption Tool</p>
+                <button id="security-info-btn" class="footer-link">
+                    <i class="fas fa-shield-alt"></i>
+                    Security Features
+                </button>
+            </div>
+        </footer>
+
+        <!-- Security Features Modal -->
+        <div id="security-modal" class="modal">
+            <div class="modal-content security-modal-content">
+                <div class="modal-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Security Features</h3>
+                    <button id="close-security-modal" class="modal-close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="security-features">
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div class="feature-content">
+                                <h4>AES-256-GCM Encryption</h4>
+                                <p>Advanced Encryption Standard with 256-bit keys using Galois/Counter Mode for military-grade security</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-key"></i>
+                            <div class="feature-content">
+                                <h4>PBKDF2 Key Derivation</h4>
+                                <p>Password-Based Key Derivation Function with 100,000 iterations to prevent brute force attacks</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-random"></i>
+                            <div class="feature-content">
+                                <h4>Cryptographically Secure Random</h4>
+                                <p>Unique salt and IV generated for each encryption using browser's secure random number generator</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-fingerprint"></i>
+                            <div class="feature-content">
+                                <h4>Authentication Tag</h4>
+                                <p>Built-in authentication ensures encrypted data hasn't been tampered with or corrupted</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-lock"></i>
+                            <div class="feature-content">
+                                <h4>Client-Side Only</h4>
+                                <p>All encryption/decryption happens locally in your browser - no data ever leaves your device</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-user-shield"></i>
+                            <div class="feature-content">
+                                <h4>Zero-Knowledge Architecture</h4>
+                                <p>We cannot access your encrypted data even if we wanted to - only you have the key</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="close-security-modal-footer" class="btn btn-primary">Got it</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="error-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <i class="fas fa-exclamation-triangle error-icon"></i>
+                    <h3>Error</h3>
+                    <button id="close-error-modal" class="modal-close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p id="error-message"></p>
+                </div>
+                <div class="modal-footer">
+                    <button id="close-error-modal-footer" class="btn btn-secondary">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Processing...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
